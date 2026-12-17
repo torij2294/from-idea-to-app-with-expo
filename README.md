@@ -6,12 +6,14 @@ I wanted to spin a globe, tap a photo from Kyoto, and remember what I did there.
 
 Have an app idea living in your head? [Copy the first prompt](PROMPTS.md#1-describe-the-app) and swap in your idea. This is a guide, so you can leave GitHub open and build in a fresh folder.
 
+**Before you build, [give your agent this checklist](CHECKLIST.md).** Have it prove the services work first. Then make it show you what happens after someone taps Save, closes the app, signs back in and deletes their data.
+
 ## Follow along
 
 | In the video | What to do |
 | --- | --- |
 | 0:13 · Pick an agent | You can talk through the idea with [Grok](https://grok.com/), [ChatGPT](https://chatgpt.com/) or [Claude](https://claude.com/). For the build, use a coding agent that can edit files and run commands. |
-| 0:22 · Set up accounts | [Sign up for Expo](https://expo.dev/signup). I also set up [Supabase](https://supabase.com/dashboard/sign-up) to save trips and photos. You can start with sample trips and [connect Supabase later](https://supabase.com/docs/guides/getting-started/quickstarts/expo-react-native). |
+| 0:22 · Set up accounts | [Sign up for Expo](https://expo.dev/signup). I also set up [Supabase](https://supabase.com/dashboard/sign-up) to save trips and photos. [Check your connection](https://supabase.com/docs/guides/getting-started/quickstarts/expo-react-native). |
 | 0:35 · Open a workspace | I used [T3 Code](https://t3.codes/docs/install) to talk to my agent and [Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/) as the model. Open an empty project folder in your own setup. |
 | 0:55 · Describe the app | Start with [the Postmark prompt](PROMPTS.md#1-describe-the-app). Give your agent one thing you want to be able to do from beginning to end. |
 | 1:21 · Get questions first | Install [Expo Skills](https://docs.expo.dev/skills/) for your agent. I used Matt Pocock’s [grill-me](https://www.skills.sh/mattpocock/skills/grill-me) to work through decisions before building. |
@@ -32,9 +34,10 @@ Scan the QR code with Camera on iPhone or **Scan QR code** in Expo Go on Android
 
 Try one small change. Ask your agent to make the Kyoto stamp bigger, then check whether it’s easier to tap.
 
-## A couple of things I’d check first
+## Before you share it
 
 - **Cloud testing is optional.** Expo Simulators requires a paid plan. Check [usage and device limits](https://docs.expo.dev/eas/simulators/reference/usage-and-billing/) before starting sessions. The wall in the video used three cloud devices and a local iPad mini simulator. A teammate on Windows or a phone can use a [shared browser preview](https://docs.expo.dev/eas/simulators/how-to/hand-off-a-session/).
 - **Keep trips private.** Use sample data while testing. For real accounts, use a [publishable key](https://supabase.com/docs/guides/getting-started/api-keys) in the app and set [row-level security](https://supabase.com/docs/guides/database/postgres/row-level-security) so people can only access their own entries. Keep secrets out of the app, chat and Git.
+- **Try the whole app.** [Check every screen](CHECKLIST.md#walk-every-screen), [test real sign-up and deletion](CHECKLIST.md#make-a-real-account-and-follow-the-data), then [verify the installed build](CHECKLIST.md#before-you-call-it-ready).
 
 [Build with Tori](https://www.buildwithtori.com/)

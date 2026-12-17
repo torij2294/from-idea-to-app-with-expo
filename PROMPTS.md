@@ -2,6 +2,8 @@
 
 These are adapted from the [walkthrough](README.md). Copy one block at a time. If you have a different idea, swap the first paragraph for what you want to do when you open your app.
 
+**Before you start**, attach [CHECKLIST.md](CHECKLIST.md) to the conversation or paste its contents. Keep it with the project so the agent can repeat the checks after changes.
+
 ## 1. Describe the app
 
 ```text
@@ -11,8 +13,9 @@ read what I did in that city. I want to be able to write a short entry
 and add photos from my phone.
 
 Use Expo. I want to try the first version on my phone with Expo Go.
-Start with sample trips to Kyoto and Lisbon. Plan for Supabase to
-save each person’s trips and photos later.
+Use Supabase for real sign-up, private trips and photo storage.
+Use Kyoto and Lisbon only as test trips in a disposable account.
+New users should see their own empty journal.
 
 Before writing code, check whether you have Expo Skills. If you need
 me to install or sign in to anything, walk me through it.
@@ -39,26 +42,31 @@ where I add a memory. Walk me through tapping the Kyoto stamp and
 getting back to the globe. Let me review each screen before you build.
 ```
 
-## 3. Build one complete trip
+## 3. Check the services and build one complete trip
+
+Run the [service checks](CHECKLIST.md#before-you-build) first. Use the [Supabase setup guide](https://supabase.com/docs/guides/getting-started/quickstarts/expo-react-native) for the backend.
 
 ```text
-Build the approved screens in this project. First get one trip working
-end to end with sample data. I should be able to spin the globe, stop
-it with my finger, open Kyoto, swipe through the photos, add a note,
-and find it again in the Stamp Book after reopening the app.
+Before saying you’re building, ask which platforms I’m targeting and
+test the actual connections for every required service. Walk me through
+setup for anything missing. If there’s AI, ask me to enter the provider
+key in the server’s secret manager. Never request the value in chat.
+Show me the service check results and wait until blockers are resolved.
+```
+
+Once everything connects, send this.
+
+```text
+Build the approved screens with working sign-up and account deletion.
+Connect each action to the real backend. Let me add a trip with photos
+and a note. I should be able to spin the globe, stop it with my finger,
+open Kyoto, swipe through photos, edit the note, and find it again in
+the Stamp Book after signing in on another phone. Let me delete the
+trip and verify the data and files are gone.
 
 Keep the first version compatible with Expo Go on my phone. Before
 adding a feature that requires a custom native build, explain the
-tradeoff and ask me. Tell me what works and what still uses sample data.
-```
-
-Once the local version works, you can [connect Supabase](https://supabase.com/docs/guides/getting-started/quickstarts/expo-react-native).
-
-```text
-Show me how to connect a new Supabase project. Walk me through sign-in
-and photo storage. Show me the access policies before applying them.
-Use two test accounts to check that one person can’t see the other’s
-entries or photos. Never ask me to paste a secret key into chat.
+tradeoff and ask me. Report anything you couldn’t finish or verify.
 ```
 
 ## 4. Test the build
@@ -66,7 +74,7 @@ entries or photos. Never ask me to paste a secret key into chat.
 You can run these checks by hand. If you want your agent to run them, start with the [Expo Simulators guide](https://docs.expo.dev/eas/simulators/get-started/) and [agent-device](https://docs.expo.dev/eas/simulators/how-to/drive-the-device/).
 
 ```text
-Use demo data. Before starting cloud sessions, check my Expo Simulators
+Use disposable accounts and trips. Check my Expo Simulators
 access and available capacity. Tell me what will use my plan and wait
 for my approval. Keep the sessions private.
 
@@ -82,7 +90,9 @@ If we have fewer devices, run the checks one at a time.
 4. On a tablet, open the Stamp Book, rotate the screen, and check
    for clipped photos or buttons.
 
-Show me what you actually tried, what failed, and a screenshot or
+Run the whole attached checklist, including the keyboard, loading,
+button feedback, account isolation, and data deletion tests.
+Show me what you actually tried, what failed, and a redacted screenshot or
 recording for each device. Mark any skipped checks. Stop every cloud
 session you started when you finish, including if a test fails.
 ```
